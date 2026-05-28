@@ -1,0 +1,25 @@
+defaults:
+  - default
+
+simulation:
+  mode: async
+  n_nodes: 50
+  n_rounds: 100
+  n_agg_per_round: 1
+
+data:
+  name: cifar10
+  backend: flwr
+  root: ./data
+  non_iid: true
+  dirichlet_alpha: 0.1
+  use_size_weight: true
+  max_test_samples: 5000
+
+training:
+  batch_size: 32
+  lr: 0.01
+  local_epochs: 1
+
+output:
+  results_dir: results/async/cifar10_flwr_50nodes

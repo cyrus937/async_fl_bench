@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.log
+.git/
+data*/
+results/
+logs/
+!src/afl/data
+*.json
+*.csv
+.rsyncignore

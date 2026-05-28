@@ -1,0 +1,103 @@
+# ── Simulation ──────────────────────────────────────────────────────────────
+simulation:
+  # Mode d'exécution :
+  #   async  → DES (Discrete Event Simulation), asynchrone pur
+  #   sync   → barrières globales, snapshot inter-sous-rounds (D-PSGD)
+  mode: async
+
+  n_nodes: 10
+  n_rounds: 20           # rounds locaux par nœud
+  seed: 42
+
+  # Hétérogénéité des vitesses (DES)
+  # Chaque nœud i tire speed_i ~ Uniform(min_speed, max_speed)
+  # son événement suivant est planifié à t + 1/speed_i
+  min_speed: 1.0
+  max_speed: 5.0          # max_speed=1.0 → comportement quasi-synchrone
+
+  # Probabilité d'initier un échange à chaque tick comm
+  comm_prob: 0.5
+
+  # Agrégations avant chaque entraînement (protocole Hegedűs)
+  n_agg_per_round: 2
+
+  # Latences de communication
+  custom_latency: true
+  base_latency: 1.0       # secondes, latence de base
+
+  timeout_seconds: 3600  # secondes, c'est le temps max d'exécution d'une simulation, c'est un temps simulé
+
+application:
+  name: async_fl_bench
+  elapsed_time: 2 # secondes, period between 2 executions of application.periodic_run
+
+# ── Gossip Sampling (thread background) ─────────────────────────────────────
+gossip:
+  view_size: 4
+  interval: 0.05          # secondes (wall-clock, thread indépendant)
+
+# ── Dataset ──────────────────────────────────────────────────────────────────
+data:
+  name: mnist             # synthetic | mnist | cifar10 | cifar100 | femnist | celeba
+  backend: native         # native | flwr | leaf
+  root: ./data
+  non_iid: true
+  dirichlet_alpha: 0.1
+  use_size_weight: true
+  # Options backend=flwr:
+  # celeba_attr_name: Male
+  # celeba_attr: 20
+  # max_test_samples: 5000
+  # Options backend=leaf:
+  # leaf_root: /path/to/leaf/data
+  # leaf_repo_root: ./data/leaf_repo
+  # leaf_auto_setup: true
+  # leaf_sample_fraction: 1.0
+  # leaf_min_samples: 0      # 5 conseillé pour celeba
+  # leaf_train_mode: sample  # LEAF: user | sample
+  # leaf_train_fraction: 0.8
+  # leaf_iid_user_fraction: 1.0
+  # leaf_sample_seed: 42
+  # leaf_split_seed: 43
+  # celeba_image_dir: /path/to/leaf/data/celeba/data/raw/img_align_celeba
+  # n_classes: 62   # utile pour femnist LEAF
+
+# ── Training ─────────────────────────────────────────────────────────────────
+training:
+  optimizer: auto         # auto | sgd | adam | adamw
+  scheduler: auto         # auto | cosine | step | none
+  lr: auto                # auto -> dépend du dataset/optimizer
+  batch_size: 64
+  local_steps: 
+  # lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0001
+  # batch_size: 64
+  local_epochs: 1             # epochs locaux par événement TRAIN
+  # local_steps:           # steps SGD par événement TRAIN
+
+# ── Agrégation ───────────────────────────────────────────────────────────────
+aggregation:
+  # strategy accepte :
+  #   - "all"                       → toutes les méthodes (mode comparaison)
+  #   - "simple"                    → une seule méthode
+  #   - [spga, progressive, simple] → liste explicite
+  # strategy: [spga, progressive, simple]
+  strategy: all
+
+  staleness_lambda: 0.9
+  poly_beta: 0.5
+  spga_beta: 0.5
+  spga_floor: 0.5
+  progressive_beta: 0.5
+  progressive_floor: 0.5
+  d2_mix_rate: 0.1
+
+# ── Sorties ───────────────────────────────────────────────────────────────────
+output:
+  results_dir: results/async
+  save_metrics: true
+  plot: true
+  # Nombre de runs par stratégie pour statistiques (mean ± std)
+  # 1 = pas de bandes d'incertitude (rapide)
+  n_runs: 1

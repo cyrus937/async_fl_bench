@@ -1,0 +1,30 @@
+defaults:
+  - default
+
+simulation:
+  mode: async
+  n_nodes: 50
+  n_rounds: 100
+  # Limiter la charge globale sans impacter le protocole
+  n_agg_per_round: 1
+
+data:
+  name: femnist
+  backend: flwr
+  root: ./data
+  # FEMNIST via NaturalId/GroupedNaturalId est naturellement non-IID
+  non_iid: true
+  use_size_weight: true
+  # Cap mémoire test set (RAM/VRAM)
+  max_test_samples: 5000
+  # 3597 writers / 50 noeuds ≈ 72 writers par partition
+  femnist_group_size: 72
+
+training:
+  # Batch plus petit pour contenir l'usage mémoire à 50 noeuds
+  batch_size: 32
+  lr: 0.001
+  local_epochs: 1
+
+output:
+  results_dir: results/async/femnist_flwr_50nodes

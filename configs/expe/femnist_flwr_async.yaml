@@ -1,0 +1,25 @@
+defaults:
+  - ../default
+
+simulation:
+  mode: async
+  n_nodes: 50
+  n_rounds: 100
+  n_agg_per_round: 2
+
+data:
+  name: femnist
+  backend: flwr
+  root: ./data
+  non_iid: true
+  use_size_weight: true
+  max_test_samples: 5000
+  femnist_group_size: 72
+
+training:
+  batch_size: 32
+  lr: 0.001
+  local_epochs: 1
+
+output:
+  results_dir: results/expe/async/femnist

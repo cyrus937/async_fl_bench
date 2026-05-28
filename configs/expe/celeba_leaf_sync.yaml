@@ -1,0 +1,30 @@
+defaults:
+  - ../default
+
+simulation:
+  mode: sync
+  n_nodes: 50
+  n_rounds: 100
+  n_agg_per_round: 1
+
+data:
+  name: celeba
+  backend: leaf
+  root: ./data
+  non_iid: true
+  use_size_weight: true
+  max_test_samples: 5000
+  leaf_auto_setup: true
+  leaf_repo_root: ./data/leaf_repo
+  leaf_sample_fraction: 1.0
+  leaf_min_samples: 5
+  leaf_train_mode: sample
+  leaf_train_fraction: 0.8
+
+training:
+  batch_size: 16
+  lr: 0.002
+  local_epochs: 1
+
+output:
+  results_dir: results/expe/sync/celeba_leaf

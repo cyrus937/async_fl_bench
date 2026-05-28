@@ -1,0 +1,25 @@
+defaults:
+  - default
+
+simulation:
+  mode: async
+  n_nodes: 50
+  n_rounds: 100
+  n_agg_per_round: 1
+
+data:
+  name: celeba
+  backend: flwr
+  root: ./data
+  non_iid: true
+  use_size_weight: true
+  max_test_samples: 5000
+  celeba_attr_name: Male
+
+training:
+  batch_size: 16
+  lr: 0.002
+  local_epochs: 1
+
+output:
+  results_dir: results/async/celeba_flwr_50nodes

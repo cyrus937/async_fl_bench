@@ -1,0 +1,36 @@
+defaults:
+  - ../default
+
+simulation:
+  mode: async
+  n_nodes: 50
+  n_rounds: 100
+  n_agg_per_round: 2
+
+data:
+  name: mnist
+  backend: native
+  root: ./data
+  non_iid: true
+  dirichlet_alpha: 0.2
+  use_size_weight: true
+
+training:
+  optimizer: sgd         # auto | sgd | adam | adamw
+  scheduler: cosine         # auto | cosine | step | none
+  lr: 0.01                # auto -> dépend du dataset/optimizer
+  batch_size: 64
+  local_steps: 
+  # lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0
+  # batch_size: 64
+  local_epochs: 1             # epochs locaux par événement TRAIN
+  # local_steps:           # steps SGD par événement TRAIN
+
+aggregation:
+  # strategy accepte :
+  #   - "all"                       → toutes les méthodes (mode comparaison)
+  #   - "simple"                    → une seule méthode
+  #   - [spga, progressive, simple] → liste explicite
+  strategy: [spga, progressive, simple]

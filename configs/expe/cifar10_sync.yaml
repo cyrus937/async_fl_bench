@@ -1,0 +1,32 @@
+defaults:
+  - ../default
+
+simulation:
+  mode: sync
+  n_nodes: 50
+  n_rounds: 100
+  n_agg_per_round: 2
+
+data:
+  name: cifar10
+  backend: flwr
+  root: ./data
+  non_iid: true
+  dirichlet_alpha: 0.05
+  use_size_weight: true
+  # max_test_samples: 5000
+
+training:
+  batch_size: 16
+  lr: 0.01
+  local_epochs: 3
+
+aggregation:
+  # strategy accepte :
+  #   - "all"                       → toutes les méthodes (mode comparaison)
+  #   - "simple"                    → une seule méthode
+  #   - [spga, progressive, simple] → liste explicite
+  strategy: [spga, progressive, simple]
+
+output:
+  results_dir: results/expe/sync/cifar10
